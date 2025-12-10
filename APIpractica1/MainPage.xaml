@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="APIpractica1.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:rec="clr-namespace:APIpractica1.Recursos"
+    Title="Catálogo de Tenis"
+    BackgroundColor="Black">
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,*"
+              Padding="12">
+
+            <VerticalStackLayout Grid.Row="0"
+                                 Spacing="2"
+                                 Margin="0,0,0,10">
+                <Label Text="Catálogo de tenis"
+                       FontSize="22"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+                
+            </VerticalStackLayout>
+
+           
+            <SearchBar Grid.Row="1"
+                       x:Name="BuscarBar"
+                       Placeholder="Buscar tenis..."
+                       TextChanged="OnSearchTextChanged"
+                       BackgroundColor="#222222"
+                       TextColor="White"
+                       PlaceholderColor="Gray"
+                       Margin="0,0,0,10" />
+
+       
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding Productos}"
+                            VerticalOptions="FillAndExpand">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="rec:ProductoTenis">
+
+                      
+                        <Border Stroke="#FFFFFF"
+                                StrokeThickness="1"
+                                Padding="10"
+                                Margin="0,4"
+                                BackgroundColor="#111111"
+                                StrokeShape="RoundRectangle 10">
+
+                            <VerticalStackLayout Spacing="8">
+
+
+                                <Image HeightRequest="160"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       Source="{Binding ImageUrl}" />
+
+                                <Label Text="{Binding Title}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap" />
+
+                             
+                                <Label Text="{Binding PriceText}"
+                                       FontSize="14"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center" />
+
+                             
+                                <Label Text="{Binding FechaText, StringFormat='Fecha: {0}'}"
+                                       FontSize="13"
+                                       TextColor="LightGray"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
+
+
